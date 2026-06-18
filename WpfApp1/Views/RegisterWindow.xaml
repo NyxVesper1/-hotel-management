@@ -1,0 +1,33 @@
+<Window x:Class="WpfApp1.Views.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Реєстрація" Height="250" Width="340"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Реєстрація" FontSize="16" FontWeight="Bold" Margin="0,0,0,16"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Логін:" Width="110" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtLogin" Width="150" Height="26"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Пароль:" Width="110" VerticalAlignment="Center"/>
+            <PasswordBox x:Name="TxtPassword" Width="150" Height="26"/>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,14">
+            <TextBlock Text="Підтвердження:" Width="110" VerticalAlignment="Center"/>
+            <PasswordBox x:Name="TxtConfirm" Width="150" Height="26"/>
+        </StackPanel>
+        <TextBlock x:Name="TxtError" Grid.Row="4" Foreground="Red" Margin="0,0,0,8"
+                   TextWrapping="Wrap" Visibility="Collapsed"/>
+        <Button Grid.Row="5" Content="Зареєструватися" Width="130" Height="28"
+                HorizontalAlignment="Right" Click="Register_Click"/>
+    </Grid>
+</Window>

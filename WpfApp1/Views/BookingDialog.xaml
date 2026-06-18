@@ -1,0 +1,45 @@
+<Window x:Class="WpfApp1.Views.BookingDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Нове бронювання" Width="340" Height="360"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False">
+    <StackPanel Margin="20">
+        <TextBlock Text="Гість:" Margin="0,0,0,4"/>
+        <ComboBox x:Name="CboGuest" Height="30" DisplayMemberPath="FullName" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Вільна кімната:" Margin="0,0,0,4"/>
+        <ComboBox x:Name="CboRoom" Height="30" Margin="0,0,0,10"
+                  SelectionChanged="CboRoom_Changed">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                        <Run Text="{Binding Number}"/> — <Run Text="{Binding Type}"/>
+                        (<Run Text="{Binding Price, StringFormat={}{0} грн}"/>)
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Дата заїзду:" Margin="0,0,0,4"/>
+                <DatePicker x:Name="DpIn" Height="30" SelectedDateChanged="Dates_Changed"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Дата виїзду:" Margin="0,0,0,4"/>
+                <DatePicker x:Name="DpOut" Height="30" SelectedDateChanged="Dates_Changed"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock x:Name="TxtTotal" FontWeight="Bold" Foreground="#1565C0" Margin="0,0,0,16"/>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Скасувати" Width="90" Height="30" Margin="0,0,8,0" Click="Cancel_Click"/>
+            <Button Content="Забронювати" Width="110" Height="30" Background="#1565C0"
+                    Foreground="White" BorderThickness="0" Click="Save_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,30 @@
+<Window x:Class="WpfApp1.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Вхід до системи" Height="240" Width="340"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Авторизація" FontSize="16" FontWeight="Bold" Margin="0,0,0,16"/>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Логін:" Width="70" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtLogin" Width="190" Height="26"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,14">
+            <TextBlock Text="Пароль:" Width="70" VerticalAlignment="Center"/>
+            <PasswordBox x:Name="TxtPassword" Width="190" Height="26"/>
+        </StackPanel>
+        <TextBlock x:Name="TxtError" Grid.Row="3" Foreground="Red" Margin="0,0,0,8" Visibility="Collapsed"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Зареєструватися" Width="130" Height="28"
+                    Margin="0,0,8,0" Click="Register_Click"/>
+            <Button Content="Увійти" Width="80" Height="28" Click="Login_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
